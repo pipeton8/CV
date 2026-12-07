@@ -52,6 +52,10 @@
 \renewcommand{\footrulewidth}{0pt}
 \geometry{left=1.4cm, top=0.8cm, right=1.2cm, bottom=1cm}
 \setlength{\footskip}{5pt} % Addressing fancyhdr warning
+% Let pages fill up instead of pushing every section that doesn't fit to the next page
+\makeatletter
+\@secpenalty=0
+\makeatother
 
 % Date format
 \newdateformat{monthyeardate}{%
@@ -227,7 +231,7 @@
 \section{\textbf{Research Assistance}}
 \resumeSubHeadingListStart
 	\resumeSubheading
-	{Harvard}{Cambridge, MA}
+	{Harvard University}{Cambridge, MA}
 	{Ariel Pakes}{Spring 2026 -- Present}
 
 	\resumeSubheading
@@ -248,10 +252,10 @@
 
 \resumeSubHeadingListStart
 	\resumeSubheading
-	{EC 970 Sophomore Tutorial (Undegraduate)}
+	{EC 970 Sophomore Tutorial (Undergraduate)}
 	{Harvard University}
 	{Instructor: Platform Economics through the Lens of Videogames}
-	{Fall 2025, Spring 2026}
+	{Fall 2025, Spring 2026, Spring 2027}
 
 	\resumeSubheading
 	{EC 2610 Industrial Organization (Graduate)}
@@ -284,37 +288,19 @@
 	{Spring 2020, Fall 2020, Spring 2021}
 
 	\resumeSubheading
-	{Mathematical Economics (Graduate)}
-	{Pontificia Universidad Católica de Chile}
-	{Teaching assistant to Jaime Casassus}
-	{Fall, Spring 2018}
-
-	\resumeSubheading
 	{Advanced Microeconomics (Undergraduate)}
 	{Pontificia Universidad Católica de Chile}
 	{Teaching assistant to Felipe Zurita}
 	{Spring 2019}
 
 	\resumeSubheading
-	{Calculus I (Undergraduate)}
+	{Mathematical Economics (Graduate)}
 	{Pontificia Universidad Católica de Chile}
-	{Teaching assistant to Álvaro Cofré and Luis Disset}
-	{Spring 2015}
+	{Teaching assistant to Jaime Casassus}
+	{Spring, Fall 2018}
 
 	\resumeSubheading
-	{Introduction to Calculus (Undergraduate)}
-	{Pontificia Universidad Católica de Chile}
-	{Teaching assistant to Duvan Henao and Mario Ponce}
-	{Spring 2015, 2016}
-
-	\resumeSubheading
-	{Linear Algebra (Undergraduate)}
-	{Pontificia Universidad Católica de Chile}
-	{Teaching assistant to Jan Kiwi and Alejandro Ramirez}
-	{Spring 2016, Fall 2017}
-
-	\resumeSubheading
-	{Meaasure Theory (Undergraduate)}
+	{Measure Theory (Undergraduate)}
 	{Pontificia Universidad Católica de Chile}
 	{Teaching assistant to Alejandro Ramirez}
 	{Spring 2018}
@@ -326,11 +312,36 @@
 	{Fall 2017}
 
 	\resumeSubheading
+	{Linear Algebra (Undergraduate)}
+	{Pontificia Universidad Católica de Chile}
+	{Teaching assistant to Jan Kiwi and Alejandro Ramirez}
+	{Spring 2016, Fall 2017}
+
+	\resumeSubheading
 	{Principles of Economics (Undergraduate)}
 	{Pontificia Universidad Católica de Chile}
 	{Teaching assistant to Pinjas Albagli}
 	{Spring 2017}
 
+	\resumeSubheading
+	{Introduction to Calculus (Undergraduate)}
+	{Pontificia Universidad Católica de Chile}
+	{Teaching assistant to Duvan Henao and Mario Ponce}
+	{Spring 2015, 2016}
+
+	\resumeSubheading
+	{Calculus I (Undergraduate)}
+	{Pontificia Universidad Católica de Chile}
+	{Teaching assistant to Álvaro Cofré and Luis Disset}
+	{Spring 2015}
+
+\ListEnd
+
+% Presentations
+\section{\textbf{Presentations}}
+\resumeHeadingSkillStart
+	\resumeSubItem{2026:}{Universidad de Chile (FEN Doctoral Student Workshop, upcoming); Pontificia Universidad Católica de Chile (Alumni Workshop, upcoming)}
+	\resumeSubItem{2025:}{Pontificia Universidad Católica de Chile (Alumni Workshop)}
 \ListEnd
 
 % Awards and Honors
@@ -338,9 +349,9 @@
 
 \resumeSubHeadingListStart
 	\resumeSubheading
-	{Eliana and Artur De Oliviera Graduate Fellowship}
+	{Eliana and Artur De Oliveira Graduate Fellowship}
 	{2024 -- 2025}
-	{Ph. D. in Economics, Harvard University}
+	{Ph.D. in Economics, Harvard University}
 
 	\resumeSubheading
 	{Thesis graded with Maximum Distinction}
@@ -353,7 +364,7 @@
 	{M.A. in Economics, Pontificia Universidad Católica de Chile}
 
 	\resumeSubheading
-	{Masters's Scholarship in Chile}
+	{Master's Scholarship for Studies in Chile}
 	{2018 -- 2019}
 	{ANID (formerly CONICYT), Chile}
 
@@ -373,7 +384,7 @@
 	{Pontificia Universidad Católica de Chile}
 
 	\resumeSubheading
-	{Highrest National Score, Matehamtics}
+	{Highest National Score, Mathematics}
 	{2010, 2013}
 	{University Entrance Exam (PSU)}
 
@@ -385,7 +396,7 @@
 \resumeHeadingSkillStart
 	\resumeSubItem{Advanced knowledge:}
 	{QGIS, Python, Stata, MATLAB, LaTeX, Microsoft Office, Gurobi}
-	\resumeSubItem{Basic knowledge:}{R, HTML, CSS, Java, Swift, Unity, C\#}
+	\resumeSubItem{Basic knowledge:}{Julia, R, HTML, CSS, Java, Swift, Unity, C\#}
 	\resumeSubItem{Languages:}{Spanish (native), English (fluent, TOEFL: 110)}
 	\resumeSubItem{Others:}{GRE (Quant: 170, Verbal: 161)}
 \ListEnd
