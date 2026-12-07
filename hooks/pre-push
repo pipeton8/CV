@@ -1,0 +1,92 @@
+#!/usr/bin/env bash
+#
+# pre-push hook: when `master` is pushed, publish the CV PDF from the pushed
+# commit to the website repo's `main` branch and push it.
+#
+# It never checks out anything in the website repo: it builds the commit
+# directly on top of origin/main, so it works whatever branch the website is
+# on and leaves uncommitted work there untouched.
+#
+# It never blocks the CV push: if anything fails it prints a warning and the
+# CV push goes ahead.
+#
+# Enable once per clone with:   git config core.hooksPath hooks
+# Skip for one push with:       git push --no-verify
+# Test without pushing:         CV_SITE_DRY_RUN=1 hooks/pre-push origin <<< "refs/heads/master $(git rev-parse HEAD) refs/heads/master 0"
+
+SITE_REPO="$HOME/GitHub/pipeton8.github.io"
+SITE_BRANCH="main"
+SITE_PATH="documents/cv/Felipe Del Canto CV.pdf"
+CV_PATH="Felipe del Canto CV.pdf"
+CV_REF="refs/heads/master"
+
+ZERO=0000000000000000000000000000000000000000
+
+# Git passes one line per ref being pushed: <local ref> <local sha> <remote ref> <remote sha>
+pushed_sha=""
+while read -r _local_ref local_sha remote_ref _remote_sha; do
+  if [ "$remote_ref" = "$CV_REF" ] && [ "$local_sha" != "$ZERO" ]; then
+    pushed_sha="$local_sha"
+  fi
+done
+[ -n "$pushed_sha" ] || exit 0
+
+publish() {
+  warn() { echo "CV -> website: WARNING: $*" >&2; }
+  info() { echo "CV -> website: $*" >&2; }
+
+  tmp=$(mktemp -d) || { warn "could not create temp dir"; return 1; }
+  trap 'rm -rf "$tmp"' EXIT
+
+  # The PDF as committed in the commit being pushed (not the working copy)
+  git show "$pushed_sha:$CV_PATH" > "$tmp/cv.pdf" 2>/dev/null \
+    || { warn "'$CV_PATH' not found in pushed commit; skipping"; return 1; }
+  short=$(git rev-parse --short "$pushed_sha")
+
+  # Git exports GIT_DIR etc. to hooks; clear them so commands below hit the website repo
+  unset $(git rev-parse --local-env-vars)
+  cd "$SITE_REPO" 2>/dev/null || { warn "website repo not found at $SITE_REPO"; return 1; }
+
+  git fetch -q origin "$SITE_BRANCH" || { warn "could not fetch origin/$SITE_BRANCH"; return 1; }
+  base=$(git rev-parse "origin/$SITE_BRANCH") || return 1
+
+  blob=$(git hash-object -w "$tmp/cv.pdf") || return 1
+  if [ "$blob" = "$(git rev-parse -q --verify "$base:$SITE_PATH")" ]; then
+    info "website already has this PDF; nothing to do."
+    return 0
+  fi
+
+  # Build the new commit with a throwaway index: origin/main + the new PDF
+  tree=$(GIT_INDEX_FILE="$tmp/index" sh -c '
+    git read-tree "$1" &&
+    git update-index --add --cacheinfo "100644,$2,$3" &&
+    git write-tree' _ "$base" "$blob" "$SITE_PATH") || { warn "could not build commit"; return 1; }
+  commit=$(git commit-tree "$tree" -p "$base" -m "Update CV (from CV repo $short)") \
+    || { warn "could not build commit"; return 1; }
+
+  if [ -n "$CV_SITE_DRY_RUN" ]; then
+    info "dry run: would push $(git rev-parse --short "$commit") to origin/$SITE_BRANCH"
+    git --no-pager show --stat --format='  %s' "$commit" >&2
+    return 0
+  fi
+
+  git push -q origin "$commit:refs/heads/$SITE_BRANCH" \
+    || { warn "push to website failed (CV push continues)"; return 1; }
+  info "pushed CV to website $SITE_BRANCH ($(git rev-parse --short "$commit"))."
+
+  # Bring local main up to date too, if that is safe
+  local_main=$(git rev-parse -q --verify "refs/heads/$SITE_BRANCH") || return 0
+  if ! git merge-base --is-ancestor "$local_main" "$commit"; then
+    info "local $SITE_BRANCH has diverged from origin; left it alone."
+  elif checkout=$(git worktree list --porcelain | awk -v b="branch refs/heads/$SITE_BRANCH" '
+         /^worktree /{wt=substr($0,10)} $0==b{print wt}') && [ -n "$checkout" ]; then
+    git -C "$checkout" merge -q --ff-only "$commit" 2>/dev/null \
+      || info "local $SITE_BRANCH is checked out with changes; run 'git pull' there."
+  else
+    git update-ref "refs/heads/$SITE_BRANCH" "$commit" "$local_main"
+  fi
+  return 0
+}
+
+( publish )
+exit 0

@@ -1,12 +1,12 @@
 # Fdb version 3
-["bibtex Felipe del Canto CV"] 1796657369 "Felipe del Canto CV.aux" "Felipe del Canto CV.bbl" "Felipe del Canto CV" 1796658032
+["bibtex Felipe del Canto CV"] 1796661689 "Felipe del Canto CV.aux" "Felipe del Canto CV.bbl" "Felipe del Canto CV" 1796661961
   "/Users/pipeton8/Library/texmf/bibtex/bst/apa-good.bst" 1176935936 29531 3c409ef36babebeac1e1383fbfe97bee ""
-  "Felipe del Canto CV.aux" 1796658032 2218 65f0fe7665b527ae0f8bd7d633c8b0b4 "pdflatex"
+  "Felipe del Canto CV.aux" 1796661960 2360 a53578b0fec8e4d192041f6d75cc5949 "pdflatex"
   "publications.bib" 1796656956 1777 12bb405c6a48ef232838a0f38ef6aecd ""
   (generated)
   "Felipe del Canto CV.bbl"
   "Felipe del Canto CV.blg"
-["pdflatex"] 1796658032 "Felipe del Canto CV.tex" "Felipe del Canto CV.pdf" "Felipe del Canto CV" 1796658032
+["pdflatex"] 1796661960 "Felipe del Canto CV.tex" "Felipe del Canto CV.pdf" "Felipe del Canto CV" 1796661961
   "/usr/local/texlive/2021/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/local/texlive/2021/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2021/texmf-dist/fonts/tfm/adobe/palatino/pplb8r.tfm" 1136768653 2532 9ad73cf4dd2173a847f2a5f5608e0b9a ""
@@ -240,12 +240,12 @@
   "/usr/local/texlive/2021/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1616695603 5169178 a2ce6e2d73f603b690db6777d06dbccb ""
   "/usr/local/texlive/2021/texmf-var/web2c/pdftex/pdflatex.fmt" 1635651429 2724738 b4f6302583787a5a08a23614ad6a7306 ""
   "/usr/local/texlive/2021/texmf.cnf" 1616695596 577 4c1911a7228e554c6032256d3cf5567d ""
-  "Felipe del Canto CV.aux" 1796658032 2218 65f0fe7665b527ae0f8bd7d633c8b0b4 "pdflatex"
-  "Felipe del Canto CV.bbl" 1796657369 974 b22bc84670e9bc6d5f54c068164a1d94 "bibtex Felipe del Canto CV"
-  "Felipe del Canto CV.out" 1796658032 1115 a2dce637435a5515eba1467b1055a5ca "pdflatex"
-  "Felipe del Canto CV.tex" 1796657980 10873 76a3604008977a5d7ed37e7a42f093b8 ""
+  "Felipe del Canto CV.aux" 1796661960 2360 a53578b0fec8e4d192041f6d75cc5949 "pdflatex"
+  "Felipe del Canto CV.bbl" 1796661690 974 b22bc84670e9bc6d5f54c068164a1d94 "bibtex Felipe del Canto CV"
+  "Felipe del Canto CV.out" 1796661960 1330 61cae31a5cdbd931d0e13e63a96f4673 "pdflatex"
+  "Felipe del Canto CV.tex" 1796661880 11825 09f2e45622df28211787b0672aebc6af ""
   (generated)
   "Felipe del Canto CV.out"
-  "Felipe del Canto CV.log"
   "Felipe del Canto CV.aux"
   "Felipe del Canto CV.pdf"
+  "Felipe del Canto CV.log"

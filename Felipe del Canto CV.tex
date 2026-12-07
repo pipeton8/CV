@@ -99,6 +99,8 @@
 \titleformat{\section}{
   \vspace{-4pt}\scshape\raggedright\large
 }{}{0em}{}[\color{black}\titlerule \vspace{-0.5ex}]
+% Slightly tighter than the default (3.5ex / 2.3ex) so the CV fits on two pages
+\titlespacing*{\section}{0pt}{2.8ex plus 1ex minus .2ex}{1.5ex plus .2ex}
 
 % Custom commands
 \newcommand{\resumeItem}[2]{
@@ -169,11 +171,14 @@
     {\Huge\textbf{Felipe Del Canto}} \\[1ex]
 
 	\small{
-    \href{mailto:felipe.delcanto@icloud.com}{felipe.delcanto@icloud.com} | 
+    \href{mailto:felipe_delcanto@g.harvard.edu}{felipe\_delcanto@g.harvard.edu} |
     \href{https://pipeton8.github.io/}{pipeton8.github.io} \\[1ex]
 	\textit{Last updated: \monthyeardate\today}
     }
 \end{center}
+
+% Section order follows the Harvard Economics job market CV template,
+% except that the research sections come right after Fields
 
 % Education
 \section{\textbf{Education}}
@@ -199,25 +204,6 @@
 	\resumeSubItem{Secondary:}{Econometrics}
 \ListEnd
 
-% Academic Positions
-\section{\textbf{Academic Positions}}
-\resumeSubHeadingListStart
-	\resumeSubheading
-	{Pontificia Universidad Católica de Chile}{Santiago, Chile}
-	{Adjunct Instructor}{2020 - 2021}
-\ListEnd
-
-% Working Papers
-\section{\textbf{Working Papers}}
-
-\resumeSubHeadingListStart
-	\resumeSubheading
-	{\textcolor{darkblue}{Vertical Integration and Product Portfolio Choice: Evidence from Videogame Publishing}}
-	{}
-	{}
-	{}
-\ListEnd
-
 % Publications
 \section{\textbf{Publications}}
 
@@ -227,24 +213,71 @@
 	\bibliography{publications.bib}
 \endgroup
 
-% Research Experience
-\section{\textbf{Research Assistance}}
+% Research in Progress (plain items so long titles wrap)
+\section{\textbf{Research in Progress}}
+
+\resumeItemListStart
+	\item[] \textbf{\textcolor{darkblue}{Investment Incentives, Predictability and New Products: Evidence from the Early Access Program on Steam}}
+	\item[] \textbf{\textcolor{darkblue}{Demand Estimation with ``Random'' Constraints: Budget Constraints in the U.S. Auto Market}}
+	% \item[] \textbf{\textcolor{darkblue}{Vertical Integration and Product Portfolio Choice: Evidence from Videogame Publishing}}
+\ListEnd
+
+% Seminars & Conferences
+\section{\textbf{Seminars \& Conferences}}
+\resumeHeadingSkillStart
+	\resumeSubItem{2026:}{Universidad de Chile (FEN Doctoral Student Workshop, upcoming); Pontificia Universidad Católica de Chile (Alumni Workshop, upcoming)}
+	\resumeSubItem{2025:}{Pontificia Universidad Católica de Chile (Alumni Workshop)}
+\ListEnd
+
+% Awards and Honors
+\section{\textbf{Awards and Honors}}
+
 \resumeSubHeadingListStart
 	\resumeSubheading
-	{Harvard University}{Cambridge, MA}
-	{Ariel Pakes}{Spring 2026 -- Present}
+	{John and Kiendl Gordon Economics Support Fund}
+	{2026}
+	{Department of Economics, Harvard University}
 
 	\resumeSubheading
-	{Columbia Business School}{New York, NY}
-	{Conor Walsh (Columbia), Costas Arkolakis (Yale) and John Grigsby (Princeton)}{2021 -- 2023}
+	{Eliana and Artur De Oliveira Graduate Fellowship}
+	{2024 -- 2025}
+	{Ph.D. in Economics, Harvard University}
 
 	\resumeSubheading
-	{MIT}{Cambridge, MA}
-	{Ricardo Caballero}{2021 -- 2022}
+	{Thesis graded with Maximum Distinction}
+	{2019}
+	{M.A. in Economics, Pontificia Universidad Católica de Chile}
 
 	\resumeSubheading
-	{UAI-Chile and CLAPES-UC}{Santiago, Chile}
-	{Bernardo Pagnoncelli and Arturo Cifuentes}{2017 -- 2018}
+	{Degree granted with Maximum Distinction}
+	{2019}
+	{M.A. in Economics, Pontificia Universidad Católica de Chile}
+
+	\resumeSubheading
+	{Master's Scholarship for Studies in Chile}
+	{2018 -- 2019}
+	{ANID (formerly CONICYT), Chile}
+
+	\resumeSubheading
+	{Degree granted with two votes of Distinction}
+	{2017}
+	{B.S. in Mathematics}
+
+	\resumeSubheading
+	{Rolando Chuaqui Scholarship}
+	{2015 -- 2017}
+	{Math Department, Pontificia Universidad Católica de Chile}
+
+	\resumeSubheading
+	{Matrícula de Honor (Academic Excellence Scholarship)}
+	{2015}
+	{Pontificia Universidad Católica de Chile}
+
+	% \resumeSubheading
+	% {Highest National Score, Mathematics}
+	% {2010, 2013}
+	% {University Entrance Exam (PSU)}
+
 \ListEnd
 
 % Teaching Experience
@@ -337,59 +370,40 @@
 
 \ListEnd
 
-% Presentations
-\section{\textbf{Presentations}}
-\resumeHeadingSkillStart
-	\resumeSubItem{2026:}{Universidad de Chile (FEN Doctoral Student Workshop, upcoming); Pontificia Universidad Católica de Chile (Alumni Workshop, upcoming)}
-	\resumeSubItem{2025:}{Pontificia Universidad Católica de Chile (Alumni Workshop)}
-\ListEnd
-
-% Awards and Honors
-\section{\textbf{Awards and Honors}}
-
+% Research Experience
+\section{\textbf{Research Assistance}}
 \resumeSubHeadingListStart
 	\resumeSubheading
-	{Eliana and Artur De Oliveira Graduate Fellowship}
-	{2024 -- 2025}
-	{Ph.D. in Economics, Harvard University}
+	{Harvard University}{Cambridge, MA}
+	{Ariel Pakes}{Spring 2026 -- Present}
 
 	\resumeSubheading
-	{Thesis graded with Maximum Distinction}
-	{2019}
-	{M.A. in Economics, Pontificia Universidad Católica de Chile}
+	{Columbia Business School}{New York, NY}
+	{Conor Walsh (Columbia), Costas Arkolakis (Yale) and John Grigsby (Princeton)}{2021 -- 2023}
 
 	\resumeSubheading
-	{Degree granted with Maximum Distinction}
-	{2019}
-	{M.A. in Economics, Pontificia Universidad Católica de Chile}
+	{MIT}{Cambridge, MA}
+	{Ricardo Caballero}{2021 -- 2022}
 
 	\resumeSubheading
-	{Master's Scholarship for Studies in Chile}
-	{2018 -- 2019}
-	{ANID (formerly CONICYT), Chile}
-
-	\resumeSubheading
-	{Degree granted with two votes of Distinction}
-	{2017}
-	{B.S. in Mathematics}
-
-	\resumeSubheading
-	{Rolando Chuaqui Scholarship}
-	{2015 -- 2017}
-	{Math Department, Pontificia Universidad Católica de Chile}
-
-	\resumeSubheading
-	{Matrícula de Honor (Academic Excellence Scholarship)}
-	{2015}
-	{Pontificia Universidad Católica de Chile}
-
-	\resumeSubheading
-	{Highest National Score, Mathematics}
-	{2010, 2013}
-	{University Entrance Exam (PSU)}
-
+	{UAI-Chile and CLAPES-UC}{Santiago, Chile}
+	{Bernardo Pagnoncelli and Arturo Cifuentes}{2017 -- 2018}
 \ListEnd
 
+% Academic Positions
+\section{\textbf{Academic Positions}}
+\resumeSubHeadingListStart
+	\resumeSubheading
+	{Pontificia Universidad Católica de Chile}{Santiago, Chile}
+	{Adjunct Instructor}{2020 - 2021}
+\ListEnd
+
+% Academic Service
+\section{\textbf{Academic Service}}
+\resumeHeadingSkillStart
+	\resumeSubItem{Referee:}{American Economic Review: Insights}
+	\resumeSubItem{Organizer:}{Harvard Industrial Organization Reading Group, 2026 -- 2027}
+\ListEnd
 
 % Skills
 \section{\textbf{Skills}}
@@ -397,8 +411,8 @@
 	\resumeSubItem{Advanced knowledge:}
 	{QGIS, Python, Stata, MATLAB, LaTeX, Microsoft Office, Gurobi}
 	\resumeSubItem{Basic knowledge:}{Julia, R, HTML, CSS, Java, Swift, Unity, C\#}
-	\resumeSubItem{Languages:}{Spanish (native), English (fluent, TOEFL: 110)}
-	\resumeSubItem{Others:}{GRE (Quant: 170, Verbal: 161)}
+	\resumeSubItem{Languages:}{Spanish (native), English (fluent)}
+	\resumeSubItem{Citizenship:}{Chile}
 \ListEnd
 
 
